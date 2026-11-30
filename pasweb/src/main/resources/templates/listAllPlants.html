@@ -1,32 +1,43 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.plants}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>List plants</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
 </head>
 <body>
-<h1>Plants</h1>
-<table th:object="${plants}">
-    <thead>
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Color</th>
-        <th>Cost</th>
-        <th>Type</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="plant:${plants}">
-        <td th:text="${plant.id}"/>
-        <td th:text="${plant.name}"/>
-        <td th:text="${plant.color}"/>
-        <td th:text="${plant.cost}"/>
-        <td th:text="${plant.type}"/>
-    </tr>
-    </tbody>
-</table>
-<a href="/">Back to main page</a>
+<span id="breadcrumbs" th:text="#{breadcrumb.plants}">All plants</span>
+<div id="main-content">
+    <h1 th:text="#{menu.plants}">Plants</h1>
+
+    <form id="plant-search-form"
+          th:data-api-url="@{/listAllPlants/filter}"
+          th:data-empty-msg="#{plants.search.empty}"
+          style="margin-bottom: 16px;">
+        <label for="plant-search-input" th:text="#{plants.search.label}">Search by name:</label>
+        <input id="plant-search-input" type="text" th:placeholder="#{plants.search.placeholder}">
+        <button type="submit" th:text="#{btn.search}">Search</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th th:text="#{plant.name}">Name</th>
+            <th th:text="#{plant.color}">Color</th>
+            <th th:text="#{plant.cost}">Cost</th>
+            <th th:text="#{plant.type}">Type</th>
+        </tr>
+        </thead>
+        <tbody id="plants-tbody">
+        <tr th:each="plant : ${plants}">
+            <td th:text="${plant.id}"></td>
+            <td th:text="${plant.name}"></td>
+            <td th:text="${plant.color}"></td>
+            <td th:text="${plant.cost}"></td>
+            <td th:text="${plant.type}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 </body>
 </html>

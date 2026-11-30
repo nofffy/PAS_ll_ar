@@ -47,7 +47,7 @@ public class NewPlantController {
         try {
             plantApi.createPlant(newPlant);
             sessionStatus.setComplete();
-            return "redirect:/success.html";
+            return "redirect:/success";
         } catch (HttpClientErrorException.Conflict e) {
             return "newPlant";
         }

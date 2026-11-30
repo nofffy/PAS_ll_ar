@@ -1,13 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{error.title}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>Error</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
 </head>
 <body>
-    <h1>Error</h1>
+
+<span id="breadcrumbs" th:text="#{error.title}">Error</span>
+<div id="main-content">
+    <h1 th:text="#{error.title}">Error</h1>
     <p th:text="${error}"/>
-    <a href="/">Back to main page</a>
+    <p style="margin-top: 16px;">
+        <a th:href="@{/}" th:text="#{menu.home}">Back to main page</a>
+    </p>
+</div>
 </body>
 </html>

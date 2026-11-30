@@ -71,6 +71,12 @@ public class PlantManager {
             .toList();
     }
 
+    public List<PlantResponseDTO> getPlantsByName(String name) {
+        return plantRepository.getPlantsByName(name).stream()
+                .map(PlantDTOMapper::ModelToDTO)
+                .toList();
+    }
+
     public List<PlantResponseDTO> getAvailablePlants() {
         Set<String> rentedPlantIds = rentRepository.getCurrentlyRentedPlantIds();
         return getPlants().stream()

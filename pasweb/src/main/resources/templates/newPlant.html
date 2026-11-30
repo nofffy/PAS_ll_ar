@@ -1,37 +1,56 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.newPlant}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>New plant</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
 </head>
 <body>
-<h1>New plant</h1>
-<form id="newplant" action="#" method="post" th:object="${newPlant}" th:action="@{/newPlant/confirm}">
-    <table>
-        <thead>
-        <tr>
-            <th>Field</th>
-            <th>Value</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td><label for="name">Name</label></td>
-            <td><input id="name" type="text" th:field="*{name}"></td>
-        </tr>
-        <tr>
-            <td><label for="color">Color</label></td>
-            <td><input id="color" type="text" th:field="*{color}"></td>
-        </tr>
-        <tr>
-            <td><label for="cost">Cost</label></td>
-            <td><input id="cost" type="number" step="0.01" th:field="*{cost}"></td>
-        </tr>
-        </tbody>
-    </table>
-    <input type="submit" value="OK"/>
-</form>
-<a href="/">Back to main page</a>
+<span id="breadcrumbs" th:text="#{breadcrumb.newPlant}">New plant</span>
+<div id="main-content">
+    <h1 th:text="#{menu.newPlant}">Add new plant</h1>
+    <form id="newplant" action="#" method="post" th:object="${newPlant}" th:action="@{/newPlant/confirm}">
+        <table>
+            <thead>
+            <tr>
+                <th th:text="#{field}">Field</th>
+                <th th:text="#{value}">Value</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><label for="name" th:text="#{plant.name}">Name</label></td>
+                <td>
+                    <input id="name" type="text" th:field="*{name}"
+                           th:data-err-required="#{validation.plant.name.required}"
+                           th:data-err-format="#{validation.plant.name.format}">
+                    <span class="error js-error" id="err-name"></span>
+                    <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="color" th:text="#{plant.color}">Color</label></td>
+                <td>
+                    <input id="color" type="text" th:field="*{color}"
+                           th:data-err-required="#{validation.plant.color.required}"
+                           th:data-err-format="#{validation.plant.color.format}">
+                    <span class="error js-error" id="err-color"></span>
+                    <span class="error" th:if="${#fields.hasErrors('color')}" th:errors="*{color}"></span>
+                </td>
+            </tr>
+            <tr>
+                <td><label for="cost" th:text="#{plant.cost}">Cost</label></td>
+                <td>
+                    <input id="cost" type="number" step="0.01" th:field="*{cost}"
+                           th:data-err-required="#{validation.plant.cost.required}"
+                           th:data-err-format="#{validation.plant.cost.format}">
+                    <span class="error js-error" id="err-cost"></span>
+                    <span class="error" th:if="${#fields.hasErrors('cost')}" th:errors="*{cost}"></span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <input type="submit" th:value="#{btn.next}" value="Next"/>
+    </form>
+</div>
 </body>
 </html>

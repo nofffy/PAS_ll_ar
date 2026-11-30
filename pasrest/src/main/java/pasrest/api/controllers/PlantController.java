@@ -21,7 +21,10 @@ public class PlantController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PlantResponseDTO>> getPlants() {
+    public ResponseEntity<List<PlantResponseDTO>> getPlants(@RequestParam(value = "name", required = false) String name) {
+        if (name != null && !name.isBlank()) {
+            return ResponseEntity.ok(plantManager.getPlantsByName(name));
+        }
         return ResponseEntity.ok(plantManager.getPlants());
     }
 

@@ -6,14 +6,14 @@ import jakarta.validation.constraints.Positive;
 
 public class PlantDTO {
     private String id;
-    @NotBlank(message = "Name is required")
+    @NotBlank
     private String name;
 
-    @NotBlank(message = "Color is required")
+    @NotBlank
     private String color;
 
-    @NotNull(message = "Cost is required")
-    @Positive(message = "Cost must be greater than 0")
+    @NotNull
+    @Positive
     private Double cost;
 
     private String type;

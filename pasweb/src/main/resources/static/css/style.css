@@ -1,0 +1,139 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #d4e5f6;
+    color: #222;
+}
+
+/* Panel górny */
+.top-panel {
+    background-color: #2c5039;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.breadcrumbs a {
+    color: #aef1cd;
+    text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+    text-decoration: underline;
+}
+
+/* Kontener środkowy */
+.middle-wrapper {
+    display: flex;
+    flex: 1;
+}
+
+/* Panel boczny */
+.side-panel {
+    width: 220px;
+    background-color: #4d835a;
+    padding: 20px 0;
+}
+
+.side-panel ul {
+    list-style: none;
+}
+
+.side-panel li a {
+    display: block;
+    padding: 10px 20px;
+    color: #ecf0f1;
+    text-decoration: none;
+}
+
+.side-panel li a:hover {
+    background-color: #2c3e50;
+}
+
+/* Panel centralny */
+.central-panel {
+    flex: 1;
+    padding: 24px;
+    background-color: #ffffff;
+    margin: 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Panel dolny */
+.bottom-panel {
+    background-color: #2c502d;
+    color: #bdc3c7;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+/* Podstawowe elementy HTML */
+h1, h2 {
+    margin-bottom: 16px;
+    color: #2c3e50;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    border: 1px solid #dcdfe3;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #ecf0f1;
+}
+
+form {
+    width: 100%;
+    max-width: 800px;
+}
+
+input, select {
+    box-sizing: border-box;
+    padding: 6px 10px;
+    margin: 4px 0 12px 0;
+    border: 1px solid #bdc3c7;
+    border-radius: 4px;
+    width: 100%;
+    max-width: 350px;
+    display: block;
+}
+
+button, input[type="submit"] {
+    background-color: #29b930;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #177719;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 0.85rem;
+    margin-top: -8px;
+    margin-bottom: 10px;
+    display: block;
+}

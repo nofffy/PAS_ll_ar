@@ -27,6 +27,17 @@ public class PlantApi {
                 .body(new ParameterizedTypeReference<>() {});
     }
 
+    public List<PlantDTO> getPlantsByName(String name) {
+        if (name == null || name.isBlank()) {
+            return getAllPlants();
+        }
+
+        return restClient.get()
+                .uri(uriBuilder -> uriBuilder.path("/plants").queryParam("name", name).build())
+                .retrieve()
+                .body(new ParameterizedTypeReference<>() {});
+    }
+
     public List<PlantDTO> getAvailablePlants() {
         return restClient.get()
                 .uri("/plants/available")

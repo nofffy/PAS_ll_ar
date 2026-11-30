@@ -1,40 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.confirm}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>Confirm rent</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
 </head>
 <body>
-<h1>Confirm rent</h1>
-
-<form method="post" th:action="@{/newRent/save}">
-    <table>
-        <tbody>
-        <tr>
-            <td>Client</td>
-            <td th:text="${newRent.client.login}"></td>
-        </tr>
-        <tr>
-            <td>Plant</td>
-            <td th:text="${newRent.plant.name}"></td>
-        </tr>
-        <tr>
-            <td>Type</td>
-            <td th:text="${newRent.plant.type}"></td>
-        </tr>
-        <tr>
-            <td>Color</td>
-            <td th:text="${newRent.plant.color}"></td>
-        </tr>
-        <tr>
-            <td>Cost</td>
-            <td th:text="${newRent.plant.cost + ' PLN'}"></td>
-        </tr>
-        </tbody>
-    </table>
-    <input type="submit" value="OK"/>
-</form>
-<a href="/">Back to main page</a>
+<span id="breadcrumbs">
+    <a th:href="@{/newRent}" th:text="#{breadcrumb.newRent}">New rent</a> &gt;
+    <span th:text="#{breadcrumb.confirm}">Confirmation</span>
+</span>
+<div id="main-content">
+    <h1 th:text="#{rent.confirm}">Confirm rent</h1>
+    <form method="post" th:action="@{/newRent/save}">
+        <table>
+            <tbody>
+            <tr>
+                <td th:text="#{rent.client}">Client</td>
+                <td th:text="${newRent.client.login}"></td>
+            </tr>
+            <tr>
+                <td th:text="#{rent.plant}">Plant</td>
+                <td th:text="${newRent.plant.name}"></td>
+            </tr>
+            <tr>
+                <td th:text="#{plant.type}">Type</td>
+                <td th:text="${newRent.plant.type}"></td>
+            </tr>
+            <tr>
+                <td th:text="#{plant.color}">Color</td>
+                <td th:text="${newRent.plant.color}"></td>
+            </tr>
+            <tr>
+                <td th:text="#{plant.cost}">Cost</td>
+                <td th:text="${newRent.plant.cost + ' PLN'}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <input type="submit" value="OK"/>
+    </form>
+</div>
 </body>
 </html>

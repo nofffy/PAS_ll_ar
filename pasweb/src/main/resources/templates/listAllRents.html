@@ -1,48 +1,49 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.all_rents}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>List all rents</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
 </head>
 <body>
-<h1>Rents</h1>
-<table style="width: 92vw; max-width: 1500px; transform: translateX(-50%); margin-left: 50%;" th:object="${rents}">
-    <thead>
-    <tr>
-        <th>Rent ID</th>
-        <th>Plant ID</th>
-        <th>Plant name</th>
-        <th>Client ID</th>
-        <th>Client login</th>
-        <th>Start time</th>
-        <th>End time</th>
-        <th>Finish rent</th>
-        <th>Remove rent</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr th:each="rent:${rents}">
-        <td th:text="${rent.id}"/>
-        <td th:text="${rent.plant.id}"/>
-        <td th:text="${rent.plant.name}"/>
-        <td th:text="${rent.client.id}"/>
-        <td th:text="${rent.client.login}"/>
-        <td th:text="${#temporals.format(rent.rentStart, 'dd-MM-yyyy HH:mm')}"></td>
-        <td th:text="${rent.rentEnd != null ? #temporals.format(rent.rentEnd, 'dd-MM-yyyy HH:mm') : 'In progress'}"></td>
-        <td>
-            <form th:if="${rent.rentEnd == null}" method="post" th:action="@{'/listAllRents/'+${rent.id}+'/finish'}">
-                <input type="submit" value="END" onclick="return confirm('End this rent?')"/>
-            </form>
-        </td>
-        <td>
-            <form th:if="${rent.rentEnd == null}" method="post" th:action="@{'/listAllRents/'+${rent.id}+'/delete'}">
-                <input type="submit" value="DEL" onclick="return confirm('Delete this rent?')"/>
-            </form>
-        </td>
-    </tr>
-    </tbody>
-</table>
-<a href="/">Back to main page</a>
+<span id="breadcrumbs" th:text="#{breadcrumb.all_rents}">All rents</span>
+<div id="main-content">
+    <h1 th:text="#{menu.all_rents}">Rents</h1>
+    <table th:object="${rents}">
+        <thead>
+        <tr>
+            <th th:text="#{rent.id}">Rent ID</th>
+            <th th:text="#{rent.plant.id}">Plant ID</th>
+            <th th:text="#{rent.plant.name}">Plant name</th>
+            <th th:text="#{rent.client.id}">Client ID</th>
+            <th th:text="#{rent.client.login}">Client login</th>
+            <th th:text="#{rent.time.start}">Start time</th>
+            <th th:text="#{rent.time.end}">End time</th>
+            <th th:text="#{rent.finish}">Finish rent</th>
+            <th th:text="#{rent.remove}">Remove rent</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="rent:${rents}">
+            <td th:text="${rent.id}"/>
+            <td th:text="${rent.plant.id}"/>
+            <td th:text="${rent.plant.name}"/>
+            <td th:text="${rent.client.id}"/>
+            <td th:text="${rent.client.login}"/>
+            <td th:text="${#temporals.format(rent.rentStart, 'dd-MM-yyyy HH:mm')}"></td>
+            <td th:text="${rent.rentEnd != null} ? ${#temporals.format(rent.rentEnd, 'dd-MM-yyyy HH:mm')} : #{rent.inprogress}"></td>
+            <td>
+                <form th:if="${rent.rentEnd == null}" method="post" th:action="@{'/listAllRents/'+${rent.id}+'/finish'}" th:data-confirm="#{rent.confirm.end}">
+                    <input type="submit" value="END"/>
+                </form>
+            </td>
+            <td>
+                <form th:if="${rent.rentEnd == null}" method="post" th:action="@{'/listAllRents/'+${rent.id}+'/delete'}" th:data-confirm="#{rent.confirm.del}">
+                    <input type="submit" value="DEL"/>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
 </body>
 </html>

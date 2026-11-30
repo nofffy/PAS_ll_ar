@@ -1,26 +1,22 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout :: layout(#{menu.home}, null, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
-    <title>Pasweb ll ar pozdrawiam</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
+    <title>Home</title>
 </head>
 <body>
-<h1>Main page</h1>
-<div sec:authorize="isAuthenticated()">
-    <ul>Welcome, <div style="display: inline" sec:authentication="name"></div>
-        <li> <a th:href="@{/current}">Show my Person</a> </li>
-        <li> <a th:href="@{/logout}">Log out</a> </li>
-        <li> <a th:href="@{/newRent}">Rent a plant</a> </li>
-        <li> <a th:href="@{/listRents}">List rents</a> </li>
-        <li sec:authorize="hasRole('ADMIN')"> <a th:href="@{/listAllRents}">List all rents</a> </li>
-    </ul>
+
+<div id="main-content">
+    <h1 th:text="#{home.welcome}">Welcome to Plant Rental System</h1>
+    <p th:text="#{home.description}">Use the navigation menu on the left to browse plants, register an account, or manage rentals.</p>
+
+    <p sec:authorize="isAuthenticated()" style="margin-top: 12px;">
+        <span th:text="#{home.loggedInAs}">Logged in as:</span>
+        <strong sec:authentication="name">user</strong>
+    </p>
 </div>
-<ul>Welcome to my website! Do whatever you want to do:
-    <li> <a th:href="@{/newClient}">Sign up (create new client)</a> </li>
-    <li> <a th:href="@{/login}">Log in</a> </li>
-    <li> <a th:href="@{/listAllPlants}">List all plants</a> </li>
-    <li> <a th:href="@{/newPlant}">Create a new plant</a> </li>
-</ul>
+
 </body>
 </html>

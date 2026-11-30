@@ -6,6 +6,11 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 public class Auth {
+    @GetMapping("/success")
+    public String showSuccess() {
+        return "success";
+    }
+
     @GetMapping("/login")
     public String doLogin() {
         return "/loginPage";

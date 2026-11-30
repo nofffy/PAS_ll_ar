@@ -64,7 +64,7 @@ public class NewClientController {
         try {
             clientApi.registerClient(body);
             sessionStatus.setComplete();
-            return "redirect:/success.html";
+            return "redirect:/success";
         } catch (HttpClientErrorException.Conflict e) {
             bindingResult.rejectValue("clientData.login", "error.login", "Login is already taken");
             return "newClient";

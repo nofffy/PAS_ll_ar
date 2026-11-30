@@ -1,39 +1,36 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.login}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>Log in</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/holiday.css@0.11.6" />
 </head>
 <body>
-<h1>Log in</h1>
-<div th:if="${param.error}">
-    Invalid username and password.
+<span id="breadcrumbs" th:text="#{breadcrumb.login}">Log in</span>
+<div id="main-content">
+    <h1 th:text="#{menu.login}">Log in</h1>
+    <div th:if="${param.error}" th:text="#{login.invalid}">Invalid login or password</div>
+    <div th:if="${param.logout}" th:text="#{logout}">You have been logged out</div>
+    <form id="loginpage" action="#" th:action="@{/login}" method="post">
+        <table>
+            <thead>
+            <tr>
+                <th><label for="username">Login</label></th>
+                <th><label for="password" th:text="#{client.password}">Password</label></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>
+                    <input id="username" name="username" type="text">
+                </td>
+                <td>
+                    <input id="password" name="password" type="password">
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <input type="submit" value="OK"/>
+    </form>
 </div>
-<div th:if="${param.logout}">
-    You have been logged out.
-</div>
-<form id="loginpage" action="#" th:action="@{/login}" method="post">
-    <table>
-        <thead>
-        <tr>
-            <th><label for="username">Login</label></th>
-            <th><label for="password">Password</label></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td>
-                <input id="username" name="username" type="text">
-            </td>
-            <td>
-                <input id="password" name="password" type="password">
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <input type="submit" value="OK"/>
-</form>
-<a href="/">Back to main page</a>
 </body>
 </html>

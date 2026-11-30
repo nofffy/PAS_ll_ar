@@ -65,7 +65,7 @@ public class NewRentController {
         try {
             rentApi.createRent(newRent);
             sessionStatus.setComplete();
-            return "redirect:/success.html";
+            return "redirect:/success";
         } catch (HttpClientErrorException.Conflict e) {
             String errorMessage = e.getResponseBodyAsString();
             bindingResult.rejectValue("plant.id", "error.plant", errorMessage);

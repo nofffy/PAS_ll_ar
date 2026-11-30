@@ -113,4 +113,14 @@ public class MongoPlantRepository implements PlantRepository {
         return collection.find().into(new ArrayList<>()).stream()
                 .map(MongoPlantMapper::EntToObj).toList();
     }
+
+    @Override
+    public List<Plant> getPlantsByName(String name) {
+        if (name == null) {
+            throw new IllegalArgumentException("Can't be null");
+        }
+        Bson filter = Filters.regex("name", name, "i");
+        return collection.find(filter).into(new ArrayList<>()).stream()
+                .map(MongoPlantMapper::EntToObj).toList();
+    }
 }

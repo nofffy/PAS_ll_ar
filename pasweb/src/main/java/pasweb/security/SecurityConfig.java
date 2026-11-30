@@ -40,8 +40,8 @@ public class SecurityConfig {
         http
                 .csrf(Customizer.withDefaults())
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/", "/login", "/newClient", "/newClient/**", "/listAllPlants", "/newPlant", "/newPlant/**", "/success.html", "/error").permitAll()
-                        .requestMatchers("/listAllRents", "/listAllRents/**").hasRole("ADMIN")
+                        .requestMatchers("/", "/login", "/newClient/**", "/listAllPlants/**", "/newPlant/**", "/success", "/error", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/listAllRents/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form

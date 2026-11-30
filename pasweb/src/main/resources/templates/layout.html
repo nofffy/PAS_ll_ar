@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:fragment="layout(pageTitle, breadcrumbs, content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Plant Rental</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<header class="top-panel">
+    <nav class="breadcrumbs">
+        <a th:href="@{/}" th:text="#{breadcrumb.home}">Home</a>
+        <th:block th:if="${breadcrumbs != null}">
+            &gt; <th:block th:replace="${breadcrumbs}" />
+        </th:block>
+    </nav>
+    <div class="user-bar" sec:authorize="isAuthenticated()">
+        <span sec:authentication="name">user</span>
+        <form th:action="@{/logout}" method="post" style="display:inline;">
+            <button type="submit" th:text="#{menu.logout}">Log out</button>
+        </form>
+    </div>
+</header>
+
+<div class="middle-wrapper">
+    <aside class="side-panel">
+        <ul>
+            <li sec:authorize="!isAuthenticated()"> <a th:href="@{/newClient}" th:text="#{menu.newClient}">Sign up</a> </li>
+            <li sec:authorize="!isAuthenticated()"> <a th:href="@{/login}" th:text="#{menu.login}">Log in</a> </li>
+            <li sec:authorize="isAuthenticated()"> <a th:href="@{/current}" th:text="#{menu.current}">Show my person</a> </li>
+            <li> <a th:href="@{/listAllPlants}" th:text="#{menu.plants}">List all plants</a></li>
+            <li> <a th:href="@{/newPlant}" th:text="#{menu.newPlant}">Add Plant</a> </li>
+            <li sec:authorize="isAuthenticated()"> <a th:href="@{/newRent}" th:text="#{menu.newRent}">New Rent</a> </li>
+            <li sec:authorize="isAuthenticated()"> <a th:href="@{/listRents}" th:text="#{menu.rents}">Rents</a> </li>
+            <li sec:authorize="hasRole('ADMIN')"> <a th:href="@{/listAllRents}" th:text="#{breadcrumb.all_rents}">List all rents</a> </li>
+        </ul>
+    </aside>
+    <main class="central-panel">
+        <div th:replace="${content}"></div>
+    </main>
+</div>
+
+<footer class="bottom-panel">
+    <span th:text="#{app.footer}">Wesolych swiat bozego narodzenia!!!</span>
+</footer>
+<script th:src="@{/js/script.js}"></script>
+</body>
+</html>

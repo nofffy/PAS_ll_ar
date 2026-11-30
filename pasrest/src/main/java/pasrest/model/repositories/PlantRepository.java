@@ -11,4 +11,5 @@ public interface PlantRepository {
     void removePlant(String id);
 
     List<Plant> getPlants();
+    List<Plant> getPlantsByName(String name);
 }
