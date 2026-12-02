@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.rents}, ~{::#breadcrumbs}, ~{::#main-content})}">
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.rents.current}, ~{::#breadcrumbs}, ~{::#main-content})}">
 <head>
     <meta charset="UTF-8">
     <title>List rents</title>
 </head>
 <body>
-<span id="breadcrumbs" th:text="#{breadcrumb.rents}">Rents</span>
+<span id="breadcrumbs" th:text="#{breadcrumb.rents.current}">Rents</span>
 <div id="main-content">
-    <h1 th:text="#{menu.rents}">Rents</h1>
+    <h1 th:text="#{menu.rents.current}">Current rents</h1>
     <table style="width: 1400px" th:object="${rents}">
         <thead>
         <tr>
@@ -27,7 +27,7 @@
             <td th:text="${#temporals.format(rent.rentStart, 'dd-MM-yyyy HH:mm')}"></td>
             <td th:text="${rent.rentEnd != null} ? ${#temporals.format(rent.rentEnd, 'dd-MM-yyyy HH:mm')} : #{rent.inprogress}"></td>
             <td>
-                <form method="post" th:action="@{'/listRents/'+${rent.id}+'/finish'}"  th:data-confirm="#{rent.confirm.end}">
+                <form method="post" th:action="@{'/listCurrentRents/'+${rent.id}+'/finish'}"  th:data-confirm="#{rent.confirm.end}">
                     <input type="submit" value="END"/>
                 </form>
             </td>

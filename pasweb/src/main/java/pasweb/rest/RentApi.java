@@ -19,10 +19,21 @@ public class RentApi {
         this.restClient = restClient;
     }
 
-    public List<RentDTO> getUserRents(String clientId) {
+    public List<RentDTO> getUserCurrentRents(String clientId) {
         try {
             return restClient.get()
                     .uri("/rents/client/{id}/current", clientId)
+                    .retrieve()
+                    .body(new ParameterizedTypeReference<>() {});
+        } catch (HttpClientErrorException.NotFound e) {
+            throw new AppException("Nie znaleziono klienta o ID: " + clientId);
+        }
+    }
+
+    public List<RentDTO> getUserPastRents(String clientId) {
+        try {
+            return restClient.get()
+                    .uri("/rents/client/{id}/past", clientId)
                     .retrieve()
                     .body(new ParameterizedTypeReference<>() {});
         } catch (HttpClientErrorException.NotFound e) {

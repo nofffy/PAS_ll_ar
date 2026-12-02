@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: layout(#{breadcrumb.rents.past}, ~{::#breadcrumbs}, ~{::#main-content})}">
+<head>
+    <meta charset="UTF-8">
+    <title>List rents</title>
+</head>
+<body>
+<span id="breadcrumbs" th:text="#{breadcrumb.rents.past}">Rents</span>
+<div id="main-content">
+    <h1 th:text="#{menu.rents.past}">Past rents</h1>
+    <table style="width: 1400px" th:object="${rents}">
+        <thead>
+        <tr>
+            <th th:text="#{rent.id}">Rent ID</th>
+            <th th:text="#{rent.plant.id}">Plant ID</th>
+            <th th:text="#{rent.plant.name}">Plant name</th>
+            <th th:text="#{rent.time.start}">Start time</th>
+            <th th:text="#{rent.time.end}">End time</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="rent:${rents}">
+            <td th:text="${rent.id}"/>
+            <td th:text="${rent.plant.id}"/>
+            <td th:text="${rent.plant.name}"/>
+            <td th:text="${#temporals.format(rent.rentStart, 'dd-MM-yyyy HH:mm')}"></td>
+            <td th:text="${#temporals.format(rent.rentEnd, 'dd-MM-yyyy HH:mm')}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

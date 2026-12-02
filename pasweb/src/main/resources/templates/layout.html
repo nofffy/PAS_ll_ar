@@ -33,7 +33,8 @@
             <li> <a th:href="@{/listAllPlants}" th:text="#{menu.plants}">List all plants</a></li>
             <li> <a th:href="@{/newPlant}" th:text="#{menu.newPlant}">Add Plant</a> </li>
             <li sec:authorize="isAuthenticated()"> <a th:href="@{/newRent}" th:text="#{menu.newRent}">New Rent</a> </li>
-            <li sec:authorize="isAuthenticated()"> <a th:href="@{/listRents}" th:text="#{menu.rents}">Rents</a> </li>
+            <li sec:authorize="isAuthenticated()"> <a th:href="@{/listCurrentRents}" th:text="#{menu.rents.current}">Current rents</a> </li>
+            <li sec:authorize="isAuthenticated()"> <a th:href="@{/listPastRents}" th:text="#{menu.rents.past}">Past rents</a> </li>
             <li sec:authorize="hasRole('ADMIN')"> <a th:href="@{/listAllRents}" th:text="#{breadcrumb.all_rents}">List all rents</a> </li>
         </ul>
     </aside>
