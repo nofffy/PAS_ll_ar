@@ -43,7 +43,7 @@ public class NewPlantController {
     }
 
     @PostMapping("/save")
-    public String saveNewPlant(@ModelAttribute("newPlant") PlantDTO newPlant, BindingResult bindingResult, SessionStatus sessionStatus) {
+    public String saveNewPlant(@ModelAttribute("newPlant") PlantDTO newPlant, SessionStatus sessionStatus) {
         try {
             plantApi.createPlant(newPlant);
             sessionStatus.setComplete();

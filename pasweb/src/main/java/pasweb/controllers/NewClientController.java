@@ -53,12 +53,12 @@ public class NewClientController {
 
     @PostMapping("/save")
     public String saveNewClient(@ModelAttribute("newClient") NewClientDTO newClient, BindingResult bindingResult, SessionStatus sessionStatus) {
-        ClientDTO source = newClient.getClientData();
+        ClientDTO client = newClient.getClientData();
         ClientDTO body = new ClientDTO(
-                source.getLogin(),
-                passwordEncoder.encode(source.getPassword()),
-                source.getEmail(),
-                source.getAge(),
+                client.getLogin(),
+                passwordEncoder.encode(client.getPassword()),
+                client.getEmail(),
+                client.getAge(),
                 true
         );
         try {

@@ -1,6 +1,5 @@
 package pasweb.controllers;
 
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -16,10 +15,8 @@ public class ListAllRents {
     }
 
     @GetMapping
-    public String listRents(Model model, Authentication authentication) {
-        boolean isAdmin = authentication.getAuthorities().stream().anyMatch(auth -> auth.getAuthority().equals("ROLE_ADMIN"));
+    public String listRents(Model model) {
         model.addAttribute("rents", rentApi.getAllRents());
-        model.addAttribute("isAdmin", isAdmin);
         return "listAllRents";
     }
 
