@@ -1,11 +1,21 @@
-import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLoaderData } from 'react-router-dom';
 import { rentsApi } from '../api/rentsApi';
 import { usersApi } from '../api/usersApi';
 import ConfirmModal from '../components/confirm';
 import type { RentResponseDTO, UserResponseDTO } from '../dtos/models';
 
-type PendingAction = { kind: 'activate' } | { kind: 'deactivate' } | { kind: 'finish'; rent: RentResponseDTO } | { kind: 'delete'; rent: RentResponseDTO };
+interface ClientDetailsLoaderData {
+  client: UserResponseDTO;
+  currentRents: RentResponseDTO[];
+  pastRents: RentResponseDTO[];
+}
+
+type PendingAction =
+  | { kind: 'activate' }
+  | { kind: 'deactivate' }
+  | { kind: 'finish'; rent: RentResponseDTO }
+  | { kind: 'delete'; rent: RentResponseDTO };
 
 function getConfirmMessage(action: PendingAction | null, clientLogin: string): string {
   if (!action) return '';
@@ -26,11 +36,11 @@ function formatDate(value: string | null): string {
 }
 
 export default function ClientDetailsPage() {
-  const { id } = useParams();
+  const initialData = useLoaderData() as ClientDetailsLoaderData;
 
-  const [client, setClient] = useState<UserResponseDTO | null>(null);
-  const [currentRents, setCurrentRents] = useState<RentResponseDTO[]>([]);
-  const [pastRents, setPastRents] = useState<RentResponseDTO[]>([]);
+  const [client, setClient] = useState<UserResponseDTO>(initialData.client);
+  const [currentRents, setCurrentRents] = useState<RentResponseDTO[]>(initialData.currentRents);
+  const [pastRents, setPastRents] = useState<RentResponseDTO[]>(initialData.pastRents);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
@@ -51,13 +61,8 @@ export default function ClientDetailsPage() {
     }
   }
 
-  useEffect(() => {
-    if (!id) return;
-    loadData(id);
-  }, [id]);
-
   async function handleConfirm() {
-    if (!pendingAction || !client) return;
+    if (!pendingAction) return;
     setError(null);
     setNotice(null);
 
@@ -81,10 +86,6 @@ export default function ClientDetailsPage() {
       setError(err instanceof Error ? err.message : 'Operacja nie powiodła się.');
       setPendingAction(null);
     }
-  }
-
-  if (!client) {
-    return <p>{error ?? 'Ładowanie szczegółów klienta...'}</p>;
   }
 
   return (

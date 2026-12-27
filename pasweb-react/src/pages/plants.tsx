@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { SubmitEvent } from 'react';
+import { useLoaderData } from 'react-router-dom';
 import { plantsApi } from '../api/plantsApi';
 import ConfirmModal from '../components/confirm';
 import type { PlantResponseDTO } from '../dtos/models';
 
 export default function PlantsListPage() {
-  const [plants, setPlants] = useState<PlantResponseDTO[]>([]);
+  const initialPlants = useLoaderData() as PlantResponseDTO[];
+  const [plants, setPlants] = useState<PlantResponseDTO[]>(initialPlants);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [nameInput, setNameInput] = useState('');
@@ -20,10 +22,6 @@ export default function PlantsListPage() {
       setError(err instanceof Error ? err.message : 'Nie udało się pobrać listy roślin.');
     }
   }
-
-  useEffect(() => {
-    loadPlants();
-  }, []);
 
   function handleSearch(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -87,7 +85,7 @@ export default function PlantsListPage() {
           <tbody>
             {plants.length === 0 ? (
               <tr>
-                <td colSpan={5} className="empty-cell">Brak roślin</td>
+                <td colSpan={5} className="empty-cell">Brak roślin spełniających kryteria.</td>
               </tr>
             ) : (
               plants.map((plant) => (
@@ -97,11 +95,7 @@ export default function PlantsListPage() {
                   <td>{plant.color}</td>
                   <td>{plant.cost} PLN</td>
                   <td className="actions-cell">
-                    <button
-                      type="button"
-                      className="btn btn-danger btn-sm"
-                      onClick={() => setPendingDelete(plant)}
-                    >
+                    <button type="button" className="btn btn-danger btn-sm" onClick={() => setPendingDelete(plant)} disabled={plant.rentHistory == true}>
                       Usuń
                     </button>
                   </td>

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { SubmitEvent } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLoaderData, useNavigate, useParams } from 'react-router-dom';
 import { ApiError } from '../api/http';
 import { usersApi } from '../api/usersApi';
 import ConfirmModal from '../components/confirm';
-import type { CreateUpdateUserDTO, UserType } from '../dtos/models';
+import type { CreateUpdateUserDTO, UserResponseDTO, UserType } from '../dtos/models';
 
 const LOGIN_REGEX = /^[A-Za-z0-9_-]{4,30}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -14,55 +14,34 @@ export default function UserFormPage() {
   const { id } = useParams();
   const isEdit = Boolean(id);
   const navigate = useNavigate();
+  const loadedUser = useLoaderData() as UserResponseDTO | undefined;
 
-  const [login, setLogin] = useState('');
+  const [login, setLogin] = useState(loadedUser?.login ?? '');
   const [password, setPassword] = useState('');
   const [passwordRepeat, setPasswordRepeat] = useState('');
-  const [email, setEmail] = useState('');
-  const [age, setAge] = useState('');
-  const [type, setType] = useState<UserType>('CLIENT');
-  const [active, setActive] = useState(true);
-  const [maxRents, setMaxRents] = useState('5');
+  const [email, setEmail] = useState(loadedUser?.email ?? '');
+  const [age, setAge] = useState(loadedUser ? String(loadedUser.age) : '');
+  const [type, setType] = useState<UserType>(loadedUser?.type ?? 'CLIENT');
+  const [active, setActive] = useState(loadedUser?.active ?? true);
+  const [maxRents, setMaxRents] = useState(String(loadedUser?.maxRents ?? 5));
 
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [pendingPayload, setPendingPayload] = useState<CreateUpdateUserDTO | null>(null);
 
   useEffect(() => {
+    setLogin(loadedUser?.login ?? '');
+    setPassword('');
+    setPasswordRepeat('');
+    setEmail(loadedUser?.email ?? '');
+    setAge(loadedUser ? String(loadedUser.age) : '');
+    setType(loadedUser?.type ?? 'CLIENT');
+    setActive(loadedUser?.active ?? true);
+    setMaxRents(String(loadedUser?.maxRents ?? 5));
     setFieldErrors({});
     setSubmitError(null);
     setPendingPayload(null);
-
-    if (!id) {
-      setLogin('');
-      setPassword('');
-      setPasswordRepeat('');
-      setEmail('');
-      setAge('');
-      setType('CLIENT');
-      setActive(true);
-      setMaxRents('5');
-      return;
-    }
-
-    usersApi
-      .getById(id)
-      .then((user) => {
-        setLogin(user.login);
-        setPassword('');
-        setPasswordRepeat('');
-        setEmail(user.email);
-        setAge(String(user.age));
-        setType(user.type);
-        setActive(user.active);
-        setMaxRents(String(user.maxRents ?? 5));
-      })
-      .catch((err) => {
-        setSubmitError(
-          err instanceof Error ? err.message : 'Nie udało się pobrać danych'
-        );
-      });
-  }, [id]);
+  }, [loadedUser]);
 
   function validate(): Record<string, string> {
     const errors: Record<string, string> = {};
@@ -78,10 +57,10 @@ export default function UserFormPage() {
       if (!password) {
         errors.password = 'Hasło jest wymagane.';
       } else if (password.length < 4) {
-        errors.password = 'Hasło musi mieć co najmniej 4 znaki';
+        errors.password = 'Hasło musi mieć co najmniej 4 znaki.';
       }
       if (passwordRepeat !== password) {
-        errors.passwordRepeat = 'Hasła muszą być identyczne';
+        errors.passwordRepeat = 'Hasła muszą być identyczne.';
       }
     }
 
@@ -96,7 +75,7 @@ export default function UserFormPage() {
     if (!trimmedAge) {
       errors.age = 'Wiek jest wymagany.';
     } else if (!INT_REGEX.test(trimmedAge) || Number(trimmedAge) < 1 || Number(trimmedAge) > 167) {
-      errors.age = 'Wiek musi być liczbą całkowitą z zakresu 1–167';
+      errors.age = 'Wiek musi być liczbą całkowitą z zakresu 1–167.';
     }
 
     return errors;
@@ -116,7 +95,7 @@ export default function UserFormPage() {
       login: login.trim(),
       email: email.trim(),
       age: Number(age.trim()),
-      type: isEdit ? type : 'CLIENT',
+      type,
       active: isEdit ? active : true,
     };
 
@@ -226,27 +205,22 @@ export default function UserFormPage() {
           {fieldErrors.age && <span className="field-error">{fieldErrors.age}</span>}
         </div>
 
-        {isEdit && (
-          <div className="form-field">
-            <label htmlFor="type-readonly">Rola</label>
-            <input id="type-readonly" type="text" value={type} disabled />
-          </div>
-        )}
-
-        {isEdit && type === 'CLIENT' && (
-          <div className="form-field">
-            <label htmlFor="maxRents">Maksymalna liczba wypożyczeń</label>
-            <input
-              id="maxRents"
-              type="number"
-              min={1}
-              className={fieldErrors.maxRents ? 'input-error' : ''}
-              value={maxRents}
-              onChange={(e) => setMaxRents(e.target.value)}
-            />
-            {fieldErrors.maxRents && <span className="field-error">{fieldErrors.maxRents}</span>}
-          </div>
-        )}
+        <div className="form-field">
+          <label htmlFor="type">Rola</label>
+          {isEdit ? (
+            <input id="type" type="text" value={type} disabled />
+          ) : (
+            <select
+              id="type"
+              value={type}
+              onChange={(e) => setType(e.target.value as UserType)}
+            >
+              <option value="CLIENT">CLIENT</option>
+              <option value="GARDENER">GARDENER</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+          )}
+        </div>
 
         <div className="form-actions">
           <button type="submit" className="btn btn-primary">
@@ -262,7 +236,7 @@ export default function UserFormPage() {
         message={
           isEdit
             ? `Czy na pewno chcesz zapisać zmiany dla użytkownika "${pendingPayload?.login}"?`
-            : `Czy na pewno chcesz utworzyć użytkownika "${pendingPayload?.login}" jako CLIENT?`
+            : `Czy na pewno chcesz utworzyć użytkownika "${pendingPayload?.login}" jako ${pendingPayload?.type}?`
         }
         confirmLabel={isEdit ? 'Zapisz' : 'Utwórz'}
         onConfirm={handleConfirm}

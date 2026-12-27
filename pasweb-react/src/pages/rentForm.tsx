@@ -1,34 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { SubmitEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { plantsApi } from '../api/plantsApi';
+import { Link, useLoaderData, useNavigate } from 'react-router-dom';
 import { rentsApi } from '../api/rentsApi';
-import { usersApi } from '../api/usersApi';
 import ConfirmModal from '../components/confirm';
 import type { PlantResponseDTO, UserResponseDTO } from '../dtos/models';
 
 export default function NewRentPage() {
   const navigate = useNavigate();
+  const [users, plants] = useLoaderData() as [UserResponseDTO[], PlantResponseDTO[]];
 
-  const [users, setUsers] = useState<UserResponseDTO[]>([]);
-  const [plants, setPlants] = useState<PlantResponseDTO[]>([]);
   const [clientId, setClientId] = useState('');
   const [plantId, setPlantId] = useState('');
-
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [confirmOpen, setConfirmOpen] = useState(false);
-
-  useEffect(() => {
-    Promise.all([usersApi.getAll(), plantsApi.getAvailable()])
-      .then(([allUsers, availablePlants]) => {
-        setUsers(allUsers);
-        setPlants(availablePlants);
-      })
-      .catch((err) => {
-        setSubmitError(err instanceof Error ? err.message : 'Nie udało się załadować');
-      });
-  }, []);
 
   const selectedUser = users.find((u) => u.id === clientId);
   const selectedPlant = plants.find((p) => p.id === plantId);
@@ -38,8 +23,8 @@ export default function NewRentPage() {
     setSubmitError(null);
 
     const errors: Record<string, string> = {};
-    if (!clientId) errors.clientId = 'Wybierz użytkownika.';
-    if (!plantId) errors.plantId = 'Wybierz roślinę.';
+    if (!clientId) errors.clientId = 'Wybierz aktywnego użytkownika.';
+    if (!plantId) errors.plantId = 'Wybierz dostępną roślinę.';
 
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {

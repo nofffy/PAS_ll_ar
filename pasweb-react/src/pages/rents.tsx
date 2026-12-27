@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useLoaderData } from 'react-router-dom';
 import { rentsApi } from '../api/rentsApi';
 import ConfirmModal from '../components/confirm';
 import type { RentResponseDTO } from '../dtos/models';
@@ -14,7 +14,8 @@ function formatDate(value: string | null): string {
 }
 
 export default function RentsListPage() {
-  const [rents, setRents] = useState<RentResponseDTO[]>([]);
+  const initialRents = useLoaderData() as RentResponseDTO[];
+  const [rents, setRents] = useState<RentResponseDTO[]>(initialRents);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
@@ -28,10 +29,6 @@ export default function RentsListPage() {
       setError(err instanceof Error ? err.message : 'Nie udało się pobrać wypożyczeń.');
     }
   }
-
-  useEffect(() => {
-    loadRents();
-  }, []);
 
   async function handleConfirm() {
     if (!pendingAction) return;
@@ -86,7 +83,7 @@ export default function RentsListPage() {
                 <tr key={rent.id}>
                   <td className="mono">{rent.id}</td>
                   <td>
-                    <Link to={`/clients/${encodeURIComponent(rent.user.id)}`}>
+                    <Link to={`/users/${encodeURIComponent(rent.user.id)}`}>
                       {rent.user.login}
                     </Link>
                   </td>
@@ -102,11 +99,19 @@ export default function RentsListPage() {
                   </td>
                   <td className="actions-cell">
                     {!rent.rentEnd && (
-                      <button type="button" className="btn btn-primary btn-sm" onClick={() => setPendingAction({ kind: 'finish', rent })}>
-                      END
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => setPendingAction({ kind: 'finish', rent })}
+                      >
+                        END
                       </button>
                     )}
-                    <button type="button" className="btn btn-danger btn-sm" onClick={() => setPendingAction({ kind: 'delete', rent })}>
+                    <button
+                      type="button"
+                      className="btn btn-danger btn-sm"
+                      onClick={() => setPendingAction({ kind: 'delete', rent })}
+                    >
                       DEL
                     </button>
                   </td>

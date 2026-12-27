@@ -8,6 +8,7 @@ public class PlantResponseDTO {
     private String color;
     private Double cost;
     private PlantType type;
+    private Boolean rentHistory;
 
     private String favouriteFood;
     private Integer leafSize;
@@ -75,5 +76,13 @@ public class PlantResponseDTO {
 
     public void setSpiky(Boolean spiky) {
         this.spiky = spiky;
+    }
+
+    public Boolean getRentHistory() {
+        return rentHistory;
+    }
+
+    public void setRentHistory(Boolean rentHistory) {
+        this.rentHistory = rentHistory;
     }
 }

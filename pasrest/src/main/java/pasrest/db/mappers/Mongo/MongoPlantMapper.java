@@ -18,6 +18,7 @@ public class MongoPlantMapper {
         ent.setName(plant.getName());
         ent.setColor(plant.getColor());
         ent.setCost(plant.getCost());
+        ent.setHasRentHistory(plant.isHasRentHistory());
         PlantType type = plant.getType();
         ent.setPlantType(type.name());
 
@@ -48,6 +49,7 @@ public class MongoPlantMapper {
             case SUCCULENT -> new Succulent(ent.getName(), ent.getColor(), ent.getCost(), ent.getSpiky());
         };
         plant.setId(id);
+        plant.setHasRentHistory(ent.isHasRentHistory());
         return plant;
     }
 }

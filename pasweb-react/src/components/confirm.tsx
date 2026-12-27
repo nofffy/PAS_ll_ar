@@ -3,9 +3,7 @@ interface ConfirmModalProps {
   title: string;
   message: string;
   confirmLabel?: string;
-  cancelLabel?: string;
   danger?: boolean;
-  busy?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -15,12 +13,10 @@ export default function ConfirmModal({
   title,
   message,
   confirmLabel = 'Potwierdź',
-  cancelLabel = 'Anuluj',
   danger = false,
-  busy = false,
   onConfirm,
   onCancel,
-  }: ConfirmModalProps) {
+}: ConfirmModalProps) {
   if (!open) return null;
 
   return (
@@ -29,11 +25,11 @@ export default function ConfirmModal({
         <h3>{title}</h3>
         <p>{message}</p>
         <div className="modal-actions">
-          <button type="button" className="btn btn-secondary" onClick={onCancel} disabled={busy}>
-            {cancelLabel}
+          <button type="button" className="btn btn-secondary" onClick={onCancel}>
+            Anuluj
           </button>
-          <button type="button" className={`btn ${danger ? 'btn-danger' : 'btn-primary'}`} onClick={onConfirm} disabled={busy}>
-            {busy ? 'Przetwarzanie...' : confirmLabel}
+          <button type="button" className={`btn ${danger ? 'btn-danger' : 'btn-primary'}`} onClick={onConfirm}>
+            {confirmLabel}
           </button>
         </div>
       </div>

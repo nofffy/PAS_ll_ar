@@ -7,12 +7,14 @@ public abstract class Plant {
     private String name;
     private String color;
     private double cost;
+    private boolean hasRentHistory;
 
     public Plant(String name, String color, double cost) {
         this.id = null;
         this.name = name;
         this.color = color;
         this.cost = cost;
+        this.hasRentHistory = false;
     }
 
     public abstract double getUniqueValue();
@@ -48,4 +50,12 @@ public abstract class Plant {
     }
 
     public abstract PlantType getType();
+
+    public boolean isHasRentHistory() {
+        return hasRentHistory;
+    }
+
+    public void setHasRentHistory(boolean hasRentHistory) {
+        this.hasRentHistory = hasRentHistory;
+    }
 }

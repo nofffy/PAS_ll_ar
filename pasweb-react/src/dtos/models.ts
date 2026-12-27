@@ -1,4 +1,4 @@
-export type UserType = 'CLIENT' | 'ADMIN';
+export type UserType = 'CLIENT' | 'GARDENER' | 'ADMIN';
 
 export interface UserResponseDTO {
   id: string;
@@ -29,6 +29,7 @@ export interface PlantResponseDTO {
   color: string;
   cost: number;
   type?: string;
+  rentHistory: boolean;
 }
 
 export interface CreateUpdatePlantDTO {

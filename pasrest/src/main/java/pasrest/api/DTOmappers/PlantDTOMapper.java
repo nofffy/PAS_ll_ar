@@ -40,6 +40,7 @@ public class PlantDTOMapper {
         dto.setName(plant.getName());
         dto.setColor(plant.getColor());
         dto.setCost(plant.getCost());
+        dto.setRentHistory(plant.isHasRentHistory());
 
         PlantType type = plant.getType();
         dto.setType(type);
