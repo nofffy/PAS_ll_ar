@@ -2,13 +2,15 @@ package pasrest.api.DTOs;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import pasrest.model.UserTypes.UserType;
 
-public class CreateUpdateUserDTO {
+public class CreateUserDTO {
     @NotBlank(message = "Login is required")
     private String login;
 
     @NotBlank(message = "Password is required")
+    @Size(min = 4, message = "Password must be at least 4 characters")
     private String password;
 
     @NotBlank(message = "Email is required")
@@ -23,7 +25,7 @@ public class CreateUpdateUserDTO {
 
     private Boolean active;
 
-    public CreateUpdateUserDTO() {}
+    public CreateUserDTO() {}
 
     public String getLogin() { return login;}
 

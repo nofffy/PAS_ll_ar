@@ -1,12 +1,12 @@
 package pasrest.api.DTOmappers;
 
-import pasrest.api.DTOs.CreateUpdateUserDTO;
+import pasrest.api.DTOs.CreateUserDTO;
 import pasrest.api.DTOs.UserResponseDTO;
 import pasrest.model.User;
 import pasrest.model.UserTypes.*;
 
 public class UserDTOMapper {
-    public static User DTOToModel(CreateUpdateUserDTO userDTO) {
+    public static User DTOToModel(CreateUserDTO userDTO) {
         if (userDTO.getType() == null) {
             throw new IllegalArgumentException("Type can't be null");
         }

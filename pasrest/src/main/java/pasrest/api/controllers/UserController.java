@@ -3,7 +3,8 @@ package pasrest.api.controllers;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
-import pasrest.api.DTOs.CreateUpdateUserDTO;
+import pasrest.api.DTOs.CreateUserDTO;
+import pasrest.api.DTOs.UpdateUserDTO;
 import pasrest.api.DTOs.UserResponseDTO;
 import jakarta.validation.Valid;
 import pasrest.managers.UserManager;
@@ -47,7 +48,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<Void> createUser(@Valid @RequestBody CreateUpdateUserDTO user) {
+    public ResponseEntity<Void> createUser(@Valid @RequestBody CreateUserDTO user) {
         UserResponseDTO createdUser = userManager.createUser(user);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -57,7 +58,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> updateUser(@PathVariable("id") String id, @Valid @RequestBody CreateUpdateUserDTO userDTO) {
+    public ResponseEntity<Void> updateUser(@PathVariable("id") String id, @Valid @RequestBody UpdateUserDTO userDTO) {
         userManager.updateUser(id, userDTO);
         return ResponseEntity.noContent().build();
     }

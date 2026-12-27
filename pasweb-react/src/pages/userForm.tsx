@@ -54,7 +54,7 @@ export default function UserFormPage() {
     }
 
     if (!isEdit || password.length > 0 || passwordRepeat.length > 0) {
-      if (!password) {
+      if (!password.trim()) {
         errors.password = 'Hasło jest wymagane.';
       } else if (password.length < 4) {
         errors.password = 'Hasło musi mieć co najmniej 4 znaki.';
@@ -75,7 +75,16 @@ export default function UserFormPage() {
     if (!trimmedAge) {
       errors.age = 'Wiek jest wymagany.';
     } else if (!INT_REGEX.test(trimmedAge) || Number(trimmedAge) < 1 || Number(trimmedAge) > 167) {
-      errors.age = 'Wiek musi być liczbą całkowitą z zakresu 1–167.';
+      errors.age = 'Wiek musi być liczbą całkowitą z zakresu 1–167';
+    }
+
+    if (isEdit && type === 'CLIENT') {
+      const trimmedMax = maxRents.trim();
+      if (!trimmedMax) {
+        errors.maxRents = 'Maksymalna liczba wypożyczeń jest wymagana dla klienta.';
+      } else if (!INT_REGEX.test(trimmedMax) || Number(trimmedMax) < 1) {
+        errors.maxRents = 'Podaj liczbę całkowitą większą od 0.';
+      }
     }
 
     return errors;
@@ -221,6 +230,21 @@ export default function UserFormPage() {
             </select>
           )}
         </div>
+
+        {isEdit && type === 'CLIENT' && (
+          <div className="form-field">
+            <label htmlFor="maxRents">Ile max wypożyczeń</label>
+            <input
+              id="maxRents"
+              type="number"
+              min={1}
+              className={fieldErrors.maxRents ? 'input-error' : ''}
+              value={maxRents}
+              onChange={(e) => setMaxRents(e.target.value)}
+            />
+            {fieldErrors.maxRents && <span className="field-error">{fieldErrors.maxRents}</span>}
+          </div>
+        )}
 
         <div className="form-actions">
           <button type="submit" className="btn btn-primary">

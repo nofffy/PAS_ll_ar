@@ -137,19 +137,11 @@ export default function UsersListPage() {
                       Edytuj
                     </Link>
                     {user.active ? (
-                      <button
-                        type="button"
-                        className="btn btn-danger btn-sm"
-                        onClick={() => setPendingAction({ user, kind: 'deactivate' })}
-                      >
-                        Dezaktywuj
+                      <button type="button" className="btn btn-danger btn-sm" onClick={() => setPendingAction({ user, kind: 'deactivate' })}>
+                        Dezaktywacja
                       </button>
                     ) : (
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => setPendingAction({ user, kind: 'activate' })}
-                      >
+                      <button type="button" className="btn btn-primary btn-sm" onClick={() => setPendingAction({ user, kind: 'activate' })}>
                         Aktywuj
                       </button>
                     )}

@@ -3,9 +3,11 @@ package pasrest.managers;
 import org.springframework.stereotype.Service;
 import pasrest.Exeptions.ResourceNotFoundException;
 import pasrest.api.DTOmappers.UserDTOMapper;
-import pasrest.api.DTOs.CreateUpdateUserDTO;
+import pasrest.api.DTOs.CreateUserDTO;
+import pasrest.api.DTOs.UpdateUserDTO;
 import pasrest.api.DTOs.UserResponseDTO;
 import pasrest.model.User;
+import pasrest.model.UserTypes.Client;
 import pasrest.model.repositories.UserRepository;
 
 import java.util.List;
@@ -18,7 +20,7 @@ public class UserManager {
         this.userRepository = userRepository;
     }
 
-    public UserResponseDTO createUser(CreateUpdateUserDTO user) {
+    public UserResponseDTO createUser(CreateUserDTO user) {
         User newUser = UserDTOMapper.DTOToModel(user);
         User userWithId = userRepository.addUser(newUser);
         return UserDTOMapper.ModelToDTO(userWithId);
@@ -61,7 +63,7 @@ public class UserManager {
                 .toList();
     }
 
-    public void updateUser(String id, CreateUpdateUserDTO user) {
+    public void updateUser(String id, CreateUserDTO user) {
         if (id == null) {
             throw new IllegalArgumentException("Id can't be null");
         }
@@ -72,6 +74,34 @@ public class UserManager {
         User updatedUser = UserDTOMapper.DTOToModel(user);
         updatedUser.setId(id);
         userRepository.updateUser(updatedUser);
+    }
+
+    public void updateUser(String id, UpdateUserDTO dto) {
+        if (id == null) {
+            throw new IllegalArgumentException("Id can't be null");
+        }
+        User existingUser = userRepository.getUser(id);
+        if (existingUser == null) {
+            throw new ResourceNotFoundException("User with id " + id + " does not exist");
+        }
+
+        existingUser.setLogin(dto.getLogin());
+        existingUser.setEmail(dto.getEmail());
+        existingUser.setAge(dto.getAge());
+
+        if (dto.getPassword() != null && !dto.getPassword().isBlank()) {
+            existingUser.setPassword(dto.getPassword());
+        }
+
+        if (dto.getActive() != null) {
+            existingUser.setActive(dto.getActive());
+        }
+
+        if (existingUser instanceof Client client && dto.getMaxRents() != null) {
+            client.setMaxRents(dto.getMaxRents());
+        }
+
+        userRepository.updateUser(existingUser);
     }
 
     public void activateUser(String id) {
